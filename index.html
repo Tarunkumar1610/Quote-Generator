@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quote Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600&family=Noto+Sans+Tamil:wght@500;700&family=Noto+Serif+SC:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="orb orb-c" aria-hidden="true"></div>
+    <canvas id="burst" class="burst" aria-hidden="true"></canvas>
+
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">Q</div>
+          <div>
+            <h1>Quote Generator</h1>
+            <p>Tap languages. One quote. Every language you chose.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">◐</button>
+          <button class="primary" id="generateBtn" type="button">
+            <span class="shine" aria-hidden="true"></span>
+            New quote
+          </button>
+        </div>
+      </header>
+
+      <section class="picker">
+        <div class="picker-head">
+          <h2>Your languages</h2>
+          <span class="count" id="langCount">0 selected</span>
+        </div>
+        <div class="selected-strip" id="selectedStrip"></div>
+        <div class="search-wrap">
+          <input
+            class="search"
+            id="langSearch"
+            type="search"
+            placeholder="Search Tamil, Spanish, Japanese…"
+            autocomplete="off"
+          />
+        </div>
+        <div class="lang-grid" id="langList" role="listbox" aria-multiselectable="true" aria-label="Languages"></div>
+        <div class="cats" id="cats"></div>
+      </section>
+
+      <section class="board-wrap">
+        <div class="board-meta">
+          <p id="authorLine">Pick languages, then generate.</p>
+          <div class="board-actions">
+            <button class="ghost" id="copyBtn" type="button">Copy all</button>
+            <button class="ghost" id="shareBtn" type="button">Share</button>
+            <span class="status" id="status"></span>
+          </div>
+        </div>
+        <div class="board" id="board" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="js/languages.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
